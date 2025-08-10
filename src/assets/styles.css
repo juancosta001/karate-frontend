@@ -1,0 +1,13 @@
+/* CSS base */
+@import '../../public/js/bootstrap/bootstrap.min.css';
+
+/* Estilos de la plantilla */
+@import '../../public/css/theme-default.css';
+@import '../../public/css/education.css';
+@import '../../public/css/font-awesome.min.css';
+@import '../../public/css/simple-line-icons.css';
+
+/* Revolution Slider CSS */
+@import '../../public/js/revolution-slider/css/settings.css';
+@import '../../public/js/revolution-slider/css/layers.css';
+@import '../../public/js/revolution-slider/css/navigation.css';

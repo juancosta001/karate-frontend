@@ -1,26 +1,42 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <div class="wrapper-boxed">
+    <div class="site-wrapper">
+      <AppHeader />
+      <AppSlider />
+      <AppMainContent />
+      <AppAplySection />
+      <AppNewsSection />
+       <AppEventsSection />
+      <AppFooter />
+    </div>
+  </div>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import AppHeader from './components/AppHeader.vue';
+import AppSlider from './components/AppSlider.vue';
+import AppMainContent from './components/AppMainContent.vue';
+import AppFooter from './components/AppFooter.vue';
+import AppAplySection from './components/AppAplySection.vue';
+import AppEventsSection from './components/AppEventsSection.vue';
+import AppNewsSection from './components/AppNewsSection.vue';
 
 export default {
   name: 'App',
   components: {
-    HelloWorld
+    AppHeader,
+    AppSlider,
+    AppMainContent,
+    AppFooter,
+    AppAplySection,
+    AppEventsSection,
+    AppNewsSection
   }
-}
+};
 </script>
 
 <style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-  margin-top: 60px;
-}
+@import './assets/styles.css';
+
+/* Aquí puedes incluir estilos generales o específicos para el componente raíz */
 </style>
