@@ -57,130 +57,47 @@
   <!-- end section -->
 
   <!-- Sección Popular Courses -->
-  <section class="sec-padding section-light">
+ <section class="sec-padding section-light">
     <div class="container">
       <div class="row">
         <div class="col-xs-12 nopadding">
           <div class="sec-title-container less-padding-3 text-center">
-            <h4 class="uppercase font-weight-7 less-mar-1 roboto-slab">Popular Courses</h4>
+            <h4 class="uppercase font-weight-7 less-mar-1 roboto-slab">Popular News</h4>
             <div class="clearfix"></div>
             <div class="en-title-line-1"></div>
           </div>
         </div>
         <div class="clearfix"></div>
         <!--end title-->
-        
-        <div class="col-md-3 col-sm-6 col-xs-12">
+
+        <!-- Mostrar las noticias -->
+        <div v-for="newsItem in news" :key="newsItem.id" class="col-md-3 col-sm-6 col-xs-12">
           <div class="en-feature-box-2 margin-bottom">
             <div class="img-box">
               <div class="price-badge">29$</div>
-              <img src="images/en-1.jpg" alt="" class="img-responsive"/> 
+              <img :src="'/images/' + newsItem.image" alt="" class="img-responsive" /> 
             </div>
             <div class="text-box padding-4">
               <div class="author text-center">
                 <div class="imgbox-tiny center round overflow-hidden">
-                  <img src="images/en-5.jpg" alt="" class="img-responsive"/>
+                  <img :src="'/images/' + newsItem.authorImage" alt="" class="img-responsive"/>
                 </div>
-                <p class="nopadding text-gyellow">John Doe</p>
+                <p class="nopadding text-gyellow">{{ newsItem.author }}</p>
               </div>
               <br/>
               <h5 class="roboto-slab less-mar-1">
-                <a href="#">Nullam turpis Cras dapibus orci rutrum.</a>
+                <a href="#">{{ newsItem.title }}</a>
               </h5>
-              <div class="blog-post-info"> 
-                <span><i class="fa fa-user"></i> By Benjamin</span> 
+              <div class="blog-post-info">
+                <span><i class="fa fa-user"></i> By {{ newsItem.author }}</span>
                 <span><i class="fa fa-comments-o"></i> 15</span>
               </div>
               <br/>
-              <p>Lorem ipsum dolor sit amet consectetuer sit amet et justo adipiscing elit.</p>
+              <p>{{ newsItem.content }}</p>
             </div>
           </div>
         </div>
         <!--end item-->
-        
-        <div class="col-md-3 col-sm-6 col-xs-12">
-          <div class="en-feature-box-2 margin-bottom">
-            <div class="img-box">
-              <div class="price-badge">29$</div>
-              <img src="images/en-2.jpg" alt="" class="img-responsive"/> 
-            </div>
-            <div class="text-box padding-4">
-              <div class="author text-center">
-                <div class="imgbox-tiny center round overflow-hidden">
-                  <img src="images/en-6.jpg" alt="" class="img-responsive"/>
-                </div>
-                <p class="nopadding text-gyellow">John Doe</p>
-              </div>
-              <br/>
-              <h5 class="roboto-slab less-mar-1">
-                <a href="#">Vivamus at sem Rhoncus Posuere.</a>
-              </h5>
-              <div class="blog-post-info"> 
-                <span><i class="fa fa-user"></i> By Benjamin</span> 
-                <span><i class="fa fa-comments-o"></i> 15</span>
-              </div>
-              <br/>
-              <p>Lorem ipsum dolor sit amet consectetuer sit amet et justo adipiscing elit.</p>
-            </div>
-          </div>
-        </div>
-        <!--end item-->
-        
-        <div class="col-md-3 col-sm-6 col-xs-12">
-          <div class="en-feature-box-2 margin-bottom">
-            <div class="img-box">
-              <div class="price-badge">29$</div>
-              <img src="images/en-3.jpg" alt="" class="img-responsive"/> 
-            </div>
-            <div class="text-box padding-4">
-              <div class="author text-center">
-                <div class="imgbox-tiny center round overflow-hidden">
-                  <img src="images/en-5.jpg" alt="" class="img-responsive"/>
-                </div>
-                <p class="nopadding text-gyellow">John Doe</p>
-              </div>
-              <br/>
-              <h5 class="roboto-slab less-mar-1">
-                <a href="#">Donec Aliquam nisl id quam Tempus.</a>
-              </h5>
-              <div class="blog-post-info"> 
-                <span><i class="fa fa-user"></i> By Benjamin</span> 
-                <span><i class="fa fa-comments-o"></i> 15</span>
-              </div>
-              <br/>
-              <p>Lorem ipsum dolor sit amet consectetuer sit amet et justo adipiscing elit.</p>
-            </div>
-          </div>
-        </div>
-        <!--end item-->
-        
-        <div class="col-md-3 col-sm-6 col-xs-12">
-          <div class="en-feature-box-2 margin-bottom">
-            <div class="img-box">
-              <div class="price-badge">29$</div>
-              <img src="images/en-4.jpg" alt="" class="img-responsive"/> 
-            </div>
-            <div class="text-box padding-4">
-              <div class="author text-center">
-                <div class="imgbox-tiny center round overflow-hidden">
-                  <img src="images/en-5.jpg" alt="" class="img-responsive"/>
-                </div>
-                <p class="nopadding text-gyellow">John Doe</p>
-              </div>
-              <br/>
-              <h5 class="roboto-slab less-mar-1">
-                <a href="#">Nullam turpis Cras dapibus orci rutrum.</a>
-              </h5>
-              <div class="blog-post-info"> 
-                <span><i class="fa fa-user"></i> By Benjamin</span> 
-                <span><i class="fa fa-comments-o"></i> 15</span>
-              </div>
-              <br/>
-              <p>Lorem ipsum dolor sit amet consectetuer sit amet et justo adipiscing elit.</p>
-            </div>
-          </div>
-        </div>
-        <!--end item--> 
       </div>
     </div>
   </section>
@@ -260,8 +177,33 @@
 </template>
 
 <script>
+//import axios from 'axios';
+
 export default {
   name: 'AppMainContent',
+  data() {
+    return {
+      news: [],
+    };
+  },
+  mounted() {
+    this.fetchNews();
+  },
+  methods: {
+    async fetchNews() {
+      try {
+        const response = await this.$axios.get('/news');
+        this.news = response.data;
+      } catch (error) {
+        console.error('Error al obtener las noticias:', error);
+        // Si hay error 401, redirigir al login
+        if (error.response && error.response.status === 401) {
+          localStorage.removeItem('token');
+          this.$router.push('/login');
+        }
+      }
+    },
+  },
 };
 </script>
 
